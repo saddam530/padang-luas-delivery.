@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082c69">
+<title>Padang Luas Delivery | Belanja, Kami Antar</title>
+<style>
+:root{--navy:#082c69;--blue:#0b4a9b;--yellow:#ffd51d;--red:#e51d25;--green:#087b35;--cream:#fffdf4}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f7fb;color:#17243b}
+header{background:linear-gradient(120deg,#06245c,#0b4a9b);color:white;padding:18px 16px 22px;text-align:center}
+.brand{font-weight:900;font-size:clamp(25px,6vw,42px);line-height:1.05;font-style:italic;text-shadow:2px 3px 0 #00183e}
+.brand span{color:#ff2929;display:block;font-size:1.12em}
+.tagline{color:#ffe22a;font-weight:800;margin:10px 0 0}
+.wrap{max-width:900px;margin:auto;padding:16px}
+.poster{width:100%;display:block;border-radius:16px;box-shadow:0 6px 22px #0b2c5930;margin:0 auto 18px}
+.card{background:white;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 16px #142c5012}
+h2{font-size:21px;color:var(--navy);margin:0 0 14px}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cat{background:#f5f8ff;border:1px solid #d8e2f3;border-radius:12px;padding:13px;text-align:center;font-weight:800;color:var(--navy)}
+.cat b{display:block;font-size:27px;margin-bottom:4px}
+label{display:block;font-weight:700;margin:12px 0 6px;color:#253957}
+input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fare{background:#fff9d9;border:1px solid #f1d75a;border-radius:12px;padding:13px;margin-top:12px}
+.fare strong{color:var(--navy);font-size:22px}
+button{width:100%;border:0;border-radius:12px;padding:15px;background:#13a84a;color:white;font-size:17px;font-weight:900;cursor:pointer;margin-top:16px;box-shadow:0 4px 0 #087b35}
+button:hover{filter:brightness(.96)}
+.note{font-size:13px;color:#5b6678;line-height:1.5}
+.steps{padding-left:22px;line-height:1.8;margin:0}
+footer{background:var(--navy);color:#fff;text-align:center;padding:22px 16px;margin-top:24px}
+footer strong{color:var(--yellow)}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.wrap{padding:12px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Padang Luas <span>Delivery</span></div>
+  <div class="tagline">Belanja apa saja, kami antarkan sampai rumah!</div>
+</header>
+<main class="wrap">
+  <img class="poster" src="poster-promo.png" alt="Poster promosi Padang Luas Delivery">
+  <section class="card">
+    <h2>🛒 Apa yang ingin kamu pesan?</h2>
+    <div class="categories">
+      <div class="cat"><b>🥬</b>Sayur</div>
+      <div class="cat"><b>🍰</b>Kue</div>
+      <div class="cat"><b>🍱</b>Makanan</div>
+      <div class="cat"><b>🛍️</b>Sembako</div>
+    </div>
+    <p class="note">Butuh barang lain? Tulis saja di kolom pesanan. Kami bantu belanjakan.</p>
+  </section>
+
+  <section class="card">
+    <h2>📝 Formulir Pemesanan</h2>
+    <form id="orderForm">
+      <div class="grid">
+        <div><label for="name">Nama pelanggan *</label><input id="name" required placeholder="Nama kamu"></div>
+        <div><label for="phone">Nomor WhatsApp kamu *</label><input id="phone" required inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+      </div>
+      <label for="address">Alamat pengantaran *</label>
+      <textarea id="address" required placeholder="Nama jalan/gang, patokan rumah, desa..."></textarea>
+      <label for="items">Daftar barang yang ingin dibeli *</label>
+      <textarea id="items" required placeholder="Contoh:&#10;1 kg cabai merah&#10;2 ikat kangkung&#10;1 kotak kue"></textarea>
+      <div class="grid">
+        <div>
+          <label for="distance">Jarak pengantaran *</label>
+          <select id="distance" required>
+            <option value="">Pilih jarak</option>
+            <option value="3000">0–1 km</option>
+            <option value="5000">1–2 km</option>
+            <option value="7000">2–3 km</option>
+            <option value="8000">3–4 km</option>
+            <option value="10000">4–5 km</option>
+          </select>
+        </div>
+        <div>
+          <label for="payment">Pembayaran</label>
+          <select id="payment">
+            <option>Transfer terlebih dahulu</option>
+            <option>Konfirmasi pembayaran dengan admin</option>
+          </select>
+        </div>
+      </div>
+      <div class="fare" id="fareBox">Pilih jarak untuk melihat tarif ongkir.</div>
+      <button type="submit">Pesan Sekarang via WhatsApp</button>
+      <p class="note">Setelah menekan tombol, WhatsApp akan terbuka dengan rincian pesanan. Silakan periksa kembali sebelum mengirim. Harga barang dibayar terlebih dahulu; ongkir dikonfirmasi bersama admin.</p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>📦 Cara Order</h2>
+    <ol class="steps">
+      <li>Sampaikan barang yang ingin dibeli.</li>
+      <li>Transfer terlebih dahulu sesuai konfirmasi harga barang.</li>
+      <li>Kami belanja dan antarkan ke alamat kamu.</li>
+    </ol>
+  </section>
+  <section class="card">
+    <h2>📍 Area Layanan</h2>
+    <p><strong>Desa Padang Luas, Kecamatan Langgam, Kabupaten Pelalawan, Riau.</strong></p>
+    <p class="note">Untuk area sekitar desa, silakan tanyakan ketersediaan layanan melalui WhatsApp.</p>
+  </section>
+</main>
+<footer>
+  <strong>Padang Luas Delivery</strong><br>
+  Solusi Belanja Anda!<br>
+  <small>Praktis • Hemat Waktu • Antar sampai rumah</small>
+</footer>
+<script>
+// GANTI nomor di bawah dengan nomor WhatsApp admin, gunakan format internasional tanpa + atau spasi.
+// Contoh: 6281234567890
+const ADMIN_WA = "6282169735124";
+const distance = document.getElementById("distance");
+const fareBox = document.getElementById("fareBox");
+const rupiah = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
+distance.addEventListener("change", () => {
+  fareBox.innerHTML = distance.value
+    ? "Tarif ongkir: <strong>" + rupiah(Number(distance.value)) + "</strong>"
+    : "Pilih jarak untuk melihat tarif ongkir.";
+});
+document.getElementById("orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (ADMIN_WA.includes("x")) {
+    alert("Nomor WhatsApp admin belum diatur. Hubungi pembuat website untuk memasukkan nomor WhatsApp.");
+    return;
+  }
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const items = document.getElementById("items").value.trim();
+  const fare = Number(distance.value);
+  const distanceText = distance.options[distance.selectedIndex].text;
+  const payment = document.getElementById("payment").value;
+  const msg = `Halo Padang Luas Delivery, saya ingin memesan.%0A%0A` +
+    `Nama: ${encodeURIComponent(name)}%0ANo. WA: ${encodeURIComponent(phone)}%0A` +
+    `Alamat: ${encodeURIComponent(address)}%0A%0ADaftar pesanan:%0A${encodeURIComponent(items)}%0A%0A` +
+    `Jarak: ${encodeURIComponent(distanceText)}%0AOngkir: ${encodeURIComponent(rupiah(fare))}%0A` +
+    `Pembayaran: ${encodeURIComponent(payment)}%0A%0AMohon konfirmasi total belanja. Terima kasih.`;
+  window.open(`https://wa.me/${ADMIN_WA}?text=${msg}`,"_blank");
+});
+</script>
+</body>
+</html>
